@@ -99,6 +99,7 @@ Tablet & mobile: off-canvas sidebar, stacked grids, compact type */
   }
 
   .topbar-title {
+    display: none;
     font-size: 0.95rem;
   }
 }
