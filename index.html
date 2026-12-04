@@ -8,7 +8,22 @@
   <link rel="icon" href="/assets/images/logo-light.svg">
   <title>StockFlow - Smart Inventory & Order Management</title>
 
-  <!-- FOC Script -->
+  <!-- Apply saved theme before first paint (prevents flash) -->
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("stockflow_theme");
+
+        if (theme !== "dark" && theme !== "light") {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
 
   <!-- Tailwind CSS (Play CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -97,6 +112,13 @@
       <!-- Sidebar -->
 
       <!-- Theme Toggler -->
+      <div class="sidebar-footer">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode">
+          <i class="fa-solid fa-moon" id="theme-icon"></i>
+          <span id="theme-text">Dark mode</span>
+        </button>
+        <p class="sidebar-version">StockFlow v1.0</p>
+      </div>
     </aside>
 
     <!-- Main Container -->
