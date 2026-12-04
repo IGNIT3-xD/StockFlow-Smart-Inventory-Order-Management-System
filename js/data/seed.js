@@ -1,8 +1,9 @@
 /* ==========================================================================
    StockFlow — Seed data
    Runs only when no valid state exists in LocalStorage.
-   Built programmatically so stock, movements, orders, and activities stay
-   internally consistent (orders are "simulated" through the real rules).
+   Built programmatically so stock, movements, and orders stay internally
+   consistent (orders are "simulated" through the real rules).
+   Activities are NOT seeded — the activity log starts empty.
    ========================================================================== */
 
 window.StockFlow = window.StockFlow || {};
@@ -94,10 +95,6 @@ StockFlow.seed = (() => {
     const productBySku = {};
     const productById = {};
 
-    const logActivity = (type, description, entityType, entityId, createdAt) => {
-      activities.push({ id: generateId("activity"), type, description, entityType, entityId, createdAt });
-    };
-
     /* ---------------- products ---------------- */
 
     PRODUCT_DEFS.forEach((def, index) => {
@@ -116,13 +113,6 @@ StockFlow.seed = (() => {
       products.push(product);
       productBySku[product.sku] = product;
       productById[product.id] = product;
-      logActivity(
-        C.ACTIVITY_TYPES.PRODUCT_CREATED,
-        `Product "${product.name}" (${product.sku}) was created`,
-        C.ENTITY_TYPES.PRODUCT,
-        product.id,
-        createdAt
-      );
     });
 
     /* ---------------- order simulation helpers ---------------- */
@@ -202,14 +192,6 @@ StockFlow.seed = (() => {
       };
 
       orders.push(order);
-      logActivity(
-        C.ACTIVITY_TYPES.ORDER_CREATED,
-        `Order #${order.orderNumber} was created`,
-        C.ENTITY_TYPES.ORDER,
-        order.id,
-        createdAt
-      );
-
       return order;
     };
 
@@ -218,13 +200,6 @@ StockFlow.seed = (() => {
         throw new Error(`Seed: illegal transition ${order.status} → ${nextStatus} for #${order.orderNumber}`);
       }
       const at = ago(hoursAgo);
-      logActivity(
-        C.ACTIVITY_TYPES.ORDER_STATUS_CHANGED,
-        `Order #${order.orderNumber} status changed from ${order.status} to ${nextStatus}`,
-        C.ENTITY_TYPES.ORDER,
-        order.id,
-        at
-      );
       order.status = nextStatus;
       order.updatedAt = at;
     };
@@ -266,14 +241,6 @@ StockFlow.seed = (() => {
       order.cancelledAt = at;
       order.stockRestoredAt = at;
       order.updatedAt = at;
-
-      logActivity(
-        C.ACTIVITY_TYPES.ORDER_CANCELLED,
-        `Order #${order.orderNumber} was cancelled`,
-        C.ENTITY_TYPES.ORDER,
-        order.id,
-        at
-      );
     };
 
     const restock = (def) => {
@@ -301,14 +268,6 @@ StockFlow.seed = (() => {
         referenceId: null,
         createdAt: at,
       });
-
-      logActivity(
-        C.ACTIVITY_TYPES.STOCK_INCREASED,
-        `Stock for "${product.name}" increased by ${def.quantity} (${previousStock} → ${product.stock})`,
-        C.ENTITY_TYPES.PRODUCT,
-        product.id,
-        at
-      );
     };
 
     /* ---------------- build timeline (oldest first) ---------------- */
@@ -356,7 +315,6 @@ StockFlow.seed = (() => {
       return a.createdAt < b.createdAt ? 1 : -1;
     };
 
-    activities.sort(newestFirst);
     stockMovements.sort(newestFirst);
     orders.sort(newestFirst);
 
