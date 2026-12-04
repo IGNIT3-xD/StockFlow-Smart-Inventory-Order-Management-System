@@ -17,7 +17,8 @@ StockFlow.navigation = (function () {
   function resolveRoute() {
     var hash = (location.hash || "").replace(/^#\/?/, "").trim();
     var known = config.routes[hash];
-    if (known) return hash;
+    if (known)
+      return hash;
     return config.defaultRoute;
   }
 
@@ -30,14 +31,22 @@ StockFlow.navigation = (function () {
 
   function openDrawer() {
     document.body.classList.add("drawer-open");
-    if (menuBtn) menuBtn.setAttribute("aria-expanded", "true");
-    if (backdropEl) backdropEl.hidden = false;
+
+    if (menuBtn)
+      menuBtn.setAttribute("aria-expanded", "true");
+
+    if (backdropEl)
+      backdropEl.hidden = false;
   }
 
   function closeDrawer() {
     document.body.classList.remove("drawer-open");
-    if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
-    if (backdropEl) backdropEl.hidden = true;
+
+    if (menuBtn)
+      menuBtn.setAttribute("aria-expanded", "false");
+
+    if (backdropEl)
+      backdropEl.hidden = true;
   }
 
   function isDrawerOpen() {
@@ -58,6 +67,7 @@ StockFlow.navigation = (function () {
     if (titleEl) {
       titleEl.textContent = entry.title;
     }
+    
     document.title = entry.title + " · StockFlow";
 
     setActiveLink(route);

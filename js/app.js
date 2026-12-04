@@ -1,5 +1,5 @@
 ﻿// StockFlow — App bootstrap
-// Connects theme, navigation, and views.Data / services arrive in Step 2.
+// Connects theme, navigation, and views.Data
 
 window.StockFlow = window.StockFlow || {};
 
