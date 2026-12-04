@@ -1,11 +1,45 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="StockFlow — Smart Inventory & Order Management System" />
+  <link rel="icon" href="/assets/images/logo-light.svg">
   <title>StockFlow - Smart Inventory & Order Management</title>
+
+  <!-- FOC Script -->
+
+  <!-- Tailwind CSS (Play CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "var(--primary)",
+            "primary-hover": "var(--primary-hover)",
+            secondary: "var(--secondary)",
+            surface: "var(--bg-card)",
+            canvas: "var(--bg-main)",
+            ink: "var(--text-primary)",
+            muted: "var(--text-secondary)",
+            line: "var(--border-color)",
+            success: "var(--success)",
+            warning: "var(--warning)",
+            danger: "var(--danger)",
+          },
+          fontFamily: {
+            sans: ["Roboto", "sans-serif"],
+          },
+          borderRadius: {
+            card: "var(--radius)",
+            control: "var(--radius-sm)",
+          },
+        },
+      },
+    };
+  </script>
 
   <!-- Icon library: Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
@@ -14,16 +48,72 @@
   <!-- Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
     rel="stylesheet">
 
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/style.css" />
+  <!-- App CSS -->
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
 </head>
 
 <body>
-  <h1 class="text-4xl font-bold">This is H1</h1>
+  <div class="app-shell">
 
+    <!-- Header -->
+    <header class="topbar">
+      <button id="menu-btn" class="icon-btn menu-btn" type="button" aria-label="Open navigation" aria-controls="sidebar"
+        aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <a href="#/dashboard" class="topbar-logo" aria-label="StockFlow home">
+        <img src="assets/images/logo-light.svg" alt="" class="logo-img logo-img--light" width="120" height="22" />
+        <img src="assets/images/logo-dark.svg" alt="" class="logo-img logo-img--dark" width="120" height="22" />
+      </a>
+
+      <h1 class="topbar-title" id="topbar-title">Dashboard</h1>
+
+      <div class="topbar-actions">
+        <!-- Primary action slot — populated by future steps -->
+        <div id="topbar-actions-slot"></div>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <img src="assets/images/logo-light.svg" alt="StockFlow" class="logo-img logo-img--light" width="150"
+          height="28" />
+        <img src="assets/images/logo-dark.svg" alt="StockFlow" class="logo-img logo-img--dark" width="150"
+          height="28" />
+      </div>
+
+      <p class="sidebar-section-label">Menu</p>
+
+      <!-- Sidebar -->
+
+      <!-- Theme Toggler -->
+    </aside>
+
+    <!-- Main Container -->
+    <main class="main" id="view-root" tabindex="-1">
+      <!-- Views render here -->
+    </main>
+
+  </div>
+
+  <!-- Drawer-->
+  <div class="backdrop" id="sidebar-backdrop" hidden></div>
+
+  <!-- JS Scripts -->
+  <script src="js/ui/theme.js"></script>
+  <script src="js/ui/navigation.js"></script>
+  <script src="js/ui/dashboardView.js"></script>
+  <script src="js/ui/placeholderView.js"></script>
   <script src="js/app.js"></script>
 </body>
 
