@@ -15,6 +15,7 @@ Tablet & mobile: off-canvas sidebar, stacked grids, compact type */
 
   .icon-btn.menu-btn {
     display: inline-flex;
+    border: 1px solid var(--border-color)
   }
 
   .topbar-logo {
@@ -22,13 +23,13 @@ Tablet & mobile: off-canvas sidebar, stacked grids, compact type */
   }
 
   .topbar {
-    padding: 0 14px;
+    padding: 0 12px;
   }
 
   .sidebar {
     grid-area: auto;
-    position: fixed;
-    top: var(--navbar-h);
+    position: absolute;
+    top: 0;
     left: 0;
     bottom: 0;
     width: var(--sidebar-w);

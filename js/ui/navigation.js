@@ -68,7 +68,7 @@ StockFlow.navigation = (function () {
       titleEl.textContent = entry.title;
     }
     
-    document.title = entry.title + " · StockFlow";
+    document.title = entry.title + " - StockFlow";
 
     setActiveLink(route);
     closeDrawer();

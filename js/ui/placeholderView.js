@@ -1,8 +1,3 @@
-/* ==========================================================================
-   StockFlow — Placeholder view
-   Shown for modules that are not implemented yet (later steps).
-   ========================================================================== */
-
 window.StockFlow = window.StockFlow || {};
 StockFlow.ui = StockFlow.ui || {};
 
