@@ -1,61 +1,49 @@
-//  StockFlow — Navigation
-//  Hash router (#/dashboard, #/products, ...), active-link state,
-//  topbar title, and mobile/tablet drawer behavior.
+/* ==========================================================================
+   StockFlow — Navigation
+   Hash router (#/dashboard, #/products, ...), active-link state,
+   topbar title, and mobile/tablet drawer behavior.
+   ========================================================================== */
 
 window.StockFlow = window.StockFlow || {};
 
-StockFlow.navigation = (function () {
+StockFlow.navigation = (() => {
   "use strict";
 
-  var config = null;
-  var rootEl = null;
-  var titleEl = null;
-  var menuBtn = null;
-  var backdropEl = null;
-  var currentRoute = null;
+  let config = null;
+  let rootEl = null;
+  let titleEl = null;
+  let menuBtn = null;
+  let backdropEl = null;
+  let currentRoute = null;
 
-  function resolveRoute() {
-    var hash = (location.hash || "").replace(/^#\/?/, "").trim();
-    var known = config.routes[hash];
-    if (known)
-      return hash;
-    return config.defaultRoute;
-  }
+  const resolveRoute = () => {
+    const hash = (location.hash || "").replace(/^#\/?/, "").trim();
+    return config.routes[hash] ? hash : config.defaultRoute;
+  };
 
-  function setActiveLink(route) {
-    var links = document.querySelectorAll(".nav-link[data-route]");
-    for (var i = 0; i < links.length; i++) {
-      links[i].classList.toggle("active", links[i].getAttribute("data-route") === route);
-    }
-  }
+  const setActiveLink = (route) => {
+    document.querySelectorAll(".nav-link[data-route]").forEach((link) => {
+      link.classList.toggle("active", link.dataset.route === route);
+    });
+  };
 
-  function openDrawer() {
+  const openDrawer = () => {
     document.body.classList.add("drawer-open");
+    menuBtn?.setAttribute("aria-expanded", "true");
+    if (backdropEl) backdropEl.hidden = false;
+  };
 
-    if (menuBtn)
-      menuBtn.setAttribute("aria-expanded", "true");
-
-    if (backdropEl)
-      backdropEl.hidden = false;
-  }
-
-  function closeDrawer() {
+  const closeDrawer = () => {
     document.body.classList.remove("drawer-open");
+    menuBtn?.setAttribute("aria-expanded", "false");
+    if (backdropEl) backdropEl.hidden = true;
+  };
 
-    if (menuBtn)
-      menuBtn.setAttribute("aria-expanded", "false");
+  const isDrawerOpen = () => document.body.classList.contains("drawer-open");
 
-    if (backdropEl)
-      backdropEl.hidden = true;
-  }
-
-  function isDrawerOpen() {
-    return document.body.classList.contains("drawer-open");
-  }
-
-  function render() {
-    var route = resolveRoute();
-    var entry = config.routes[route];
+  const render = () => {
+    const route = resolveRoute();
+    const entry = config.routes[route];
 
     currentRoute = route;
 
@@ -67,8 +55,7 @@ StockFlow.navigation = (function () {
     if (titleEl) {
       titleEl.textContent = entry.title;
     }
-    
-    document.title = entry.title + " - StockFlow";
+    document.title = `${entry.title} · StockFlow`;
 
     setActiveLink(route);
     closeDrawer();
@@ -76,42 +63,38 @@ StockFlow.navigation = (function () {
     if (typeof entry.afterRender === "function") {
       entry.afterRender();
     }
-  }
+  };
 
-  function bindEvents() {
+  const bindEvents = () => {
     window.addEventListener("hashchange", render);
 
-    if (menuBtn) {
-      menuBtn.addEventListener("click", function () {
-        if (isDrawerOpen()) closeDrawer();
-        else openDrawer();
-      });
-    }
+    menuBtn?.addEventListener("click", () => {
+      if (isDrawerOpen()) closeDrawer();
+      else openDrawer();
+    });
 
-    if (backdropEl) {
-      backdropEl.addEventListener("click", closeDrawer);
-    }
+    backdropEl?.addEventListener("click", closeDrawer);
 
-    document.addEventListener("keydown", function (event) {
+    document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && isDrawerOpen()) closeDrawer();
     });
 
     // Close the drawer when a nav link is chosen
-    var links = document.querySelectorAll(".nav-link[data-route]");
-    for (var i = 0; i < links.length; i++) {
-      links[i].addEventListener("click", closeDrawer);
-    }
-  }
+    document.querySelectorAll(".nav-link[data-route]").forEach((link) => {
+      link.addEventListener("click", closeDrawer);
+    });
+  };
 
   /**
    * @param {Object} options
    * @param {Object} options.routes       map: routeKey -> { title, render(), afterRender?() }
    * @param {string} options.defaultRoute route used for unknown/empty hashes
    */
-  function init(options) {
+  const init = (options) => {
+    const routes = options.routes || {};
     config = {
-      routes: options.routes || {},
-      defaultRoute: options.defaultRoute || Object.keys(options.routes || {})[0],
+      routes,
+      defaultRoute: options.defaultRoute || Object.keys(routes)[0],
     };
 
     rootEl = document.getElementById("view-root");
@@ -126,14 +109,12 @@ StockFlow.navigation = (function () {
 
     bindEvents();
     render();
-  }
+  };
 
   return {
-    init: init,
-    render: render,
-    getCurrentRoute: function () {
-      return currentRoute;
-    },
-    closeDrawer: closeDrawer,
+    init,
+    render,
+    getCurrentRoute: () => currentRoute,
+    closeDrawer,
   };
 })();

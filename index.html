@@ -10,9 +10,9 @@
 
   <!-- Apply saved theme before first paint (prevents flash) -->
   <script>
-    (function () {
+    (() => {
       try {
-        var theme = localStorage.getItem("stockflow_theme");
+        let theme = localStorage.getItem("stockflow_theme");
 
         if (theme !== "dark" && theme !== "light") {
           theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -154,6 +154,13 @@
   <div class="backdrop" id="sidebar-backdrop" hidden></div>
 
   <!-- JS Scripts -->
+  <script src="js/config/constants.js"></script>
+  <script src="js/utils/id.js"></script>
+  <script src="js/utils/formatters.js"></script>
+  <script src="js/utils/validators.js"></script>
+  <script src="js/utils/dom.js"></script>
+  <script src="js/data/storage.js"></script>
+  <script src="js/data/seed.js"></script>
   <script src="js/ui/theme.js"></script>
   <script src="js/ui/navigation.js"></script>
   <script src="js/ui/dashboardView.js"></script>
