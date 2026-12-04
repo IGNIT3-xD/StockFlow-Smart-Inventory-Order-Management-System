@@ -1,12 +1,14 @@
-﻿// StockFlow — App bootstrap
-// Connects theme, navigation, and views.Data
+﻿/* ==========================================================================
+   StockFlow — App bootstrap
+   Connects data (load/seed), theme, navigation, and views.
+   ========================================================================== */
 
 window.StockFlow = window.StockFlow || {};
 
-(function () {
+(() => {
   "use strict";
 
-  var PLACEHOLDERS = {
+  const PLACEHOLDERS = {
     products: {
       icon: "fa-box",
       description: "Create, edit, search, and organize your product catalog.",
@@ -25,38 +27,49 @@ window.StockFlow = window.StockFlow || {};
     },
   };
 
-  function buildRoutes() {
-    var routes = {
+  const buildRoutes = () => {
+    const routes = {
       dashboard: {
         title: "Dashboard",
-        render: function () {
-          return StockFlow.ui.dashboardView.render();
-        },
+        render: () => StockFlow.ui.dashboardView.render(),
       },
     };
 
-    Object.keys(PLACEHOLDERS).forEach(function (route) {
-      var meta = PLACEHOLDERS[route];
-      var title = route === "activity" ? "Activity Log" : route.charAt(0).toUpperCase() + route.slice(1);
+    Object.entries(PLACEHOLDERS).forEach(([route, meta]) => {
+      const title = route === "activity" ? "Activity Log" : route.charAt(0).toUpperCase() + route.slice(1);
       routes[route] = {
-        title: title,
-        render: function () {
-          return StockFlow.ui.placeholderView.render(title, meta.description, meta.icon);
-        },
+        title,
+        render: () => StockFlow.ui.placeholderView.render(title, meta.description, meta.icon),
       };
     });
 
     return routes;
-  }
+  };
 
-  function boot() {
+  const initData = () => {
+    let state = StockFlow.storage.load();
+
+    if (!state) {
+      state = StockFlow.seed.createSeedState();
+      StockFlow.storage.save(state);
+      console.info("[StockFlow] Initialized with demo seed data.");
+    } else {
+      console.info("[StockFlow] Loaded existing state from localStorage.");
+    }
+
+    return state;
+  };
+
+  const boot = () => {
+    initData();
+
     StockFlow.theme.init();
 
     StockFlow.navigation.init({
       defaultRoute: "dashboard",
       routes: buildRoutes(),
     });
-  }
+  };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);
