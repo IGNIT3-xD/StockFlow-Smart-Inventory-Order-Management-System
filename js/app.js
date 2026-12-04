@@ -21,10 +21,6 @@ window.StockFlow = window.StockFlow || {};
       icon: "fa-cart-shopping",
       description: "Create customer orders and manage their lifecycle.",
     },
-    activity: {
-      icon: "fa-clock-rotate-left",
-      description: "A chronological record of everything that happened.",
-    },
   };
 
   const buildRoutes = () => {
@@ -33,10 +29,15 @@ window.StockFlow = window.StockFlow || {};
         title: "Dashboard",
         render: () => StockFlow.ui.dashboardView.render(),
       },
+      activity: {
+        title: "Activity Log",
+        render: () => StockFlow.ui.activityView.render(),
+        afterRender: () => StockFlow.ui.activityView.afterRender(),
+      },
     };
 
     Object.entries(PLACEHOLDERS).forEach(([route, meta]) => {
-      const title = route === "activity" ? "Activity Log" : route.charAt(0).toUpperCase() + route.slice(1);
+      const title = route.charAt(0).toUpperCase() + route.slice(1);
       routes[route] = {
         title,
         render: () => StockFlow.ui.placeholderView.render(title, meta.description, meta.icon),

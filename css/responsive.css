@@ -28,7 +28,7 @@ Tablet & mobile: off-canvas sidebar, stacked grids, compact type */
 
   .sidebar {
     grid-area: auto;
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     bottom: 0;

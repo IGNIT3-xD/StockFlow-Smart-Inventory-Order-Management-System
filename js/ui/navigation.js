@@ -55,7 +55,7 @@ StockFlow.navigation = (() => {
     if (titleEl) {
       titleEl.textContent = entry.title;
     }
-    document.title = `${entry.title} · StockFlow`;
+    document.title = `${entry.title} - StockFlow`;
 
     setActiveLink(route);
     closeDrawer();
