@@ -9,7 +9,7 @@ StockFlow.constants = (() => {
   "use strict";
 
   const STORAGE_KEY = "stockflow_state_v1";
-  const SCHEMA_VERSION = 2;
+  const SCHEMA_VERSION = 3;
 
   const SUPPORTED_CURRENCIES = Object.freeze(["USD", "EUR", "BDT"]);
   const DEFAULT_CURRENCY = "USD";

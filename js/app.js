@@ -9,10 +9,6 @@ window.StockFlow = window.StockFlow || {};
   "use strict";
 
   const PLACEHOLDERS = {
-    products: {
-      icon: "fa-box",
-      description: "Create, edit, search, and organize your product catalog.",
-    },
     inventory: {
       icon: "fa-warehouse",
       description: "Adjust stock levels, thresholds, and review movement history.",
@@ -28,6 +24,11 @@ window.StockFlow = window.StockFlow || {};
       dashboard: {
         title: "Dashboard",
         render: () => StockFlow.ui.dashboardView.render(),
+      },
+      products: {
+        title: "Products",
+        render: () => StockFlow.ui.productsView.render(),
+        afterRender: () => StockFlow.ui.productsView.afterRender(),
       },
       activity: {
         title: "Activity Log",
