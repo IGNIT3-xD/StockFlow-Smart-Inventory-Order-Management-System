@@ -15,6 +15,7 @@ window.StockFlow = window.StockFlow || {};
       dashboard: {
         title: "Dashboard",
         render: () => StockFlow.ui.dashboardView.render(),
+        afterRender: () => StockFlow.ui.dashboardView.afterRender(),
       },
       products: {
         title: "Products",
