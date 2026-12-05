@@ -120,6 +120,10 @@ Tablet & mobile: off-canvas sidebar, stacked grids, compact type */
   .products-toolbar .activity-select { flex: 1 1 140px; }
   .products-table .actions-col,
   .products-table .actions-cell { width: auto; }
+  .table th,
+  .table td { padding: 10px 12px; }
+  .table .badge { white-space: nowrap; }
+  .table .date-cell { white-space: nowrap; }
 }
 
 @media (max-width: 480px) {
