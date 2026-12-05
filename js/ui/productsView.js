@@ -541,7 +541,7 @@ StockFlow.ui.productsView = (() => {
 
     openModal({
       title: "Delete product",
-      subtitle: "This product will be removed from your active catalog.",
+      subtitle: "The product will be moved to Archive.",
       bodyHtml: `
         <div class="confirm-block">
           <div class="confirm-icon">
@@ -553,8 +553,7 @@ StockFlow.ui.productsView = (() => {
               (<span class="mono">${D.escapeHtml(product.sku)}</span>)?
             </p>
             <p class="confirm-note">
-              This is a soft delete. The product will be hidden from active lists now, and
-              archived-product management will be added in a later step.
+              The product will be removed from active lists and moved to Archive. You can restore it within ${C.ARCHIVE_RETENTION_DAYS} days, after which it will be permanently deleted.
             </p>
             <p class="field-error field-error--general" data-error="general" aria-live="polite"></p>
           </div>
@@ -573,7 +572,7 @@ StockFlow.ui.productsView = (() => {
         return;
       }
       closeModal();
-      notify.success(`"${product.name}" was deleted.`);
+      notify.success(`"${product.name}" was moved to archive.`);
       update();
     });
   };

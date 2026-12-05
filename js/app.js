@@ -32,6 +32,11 @@ window.StockFlow = window.StockFlow || {};
         render: () => StockFlow.ui.ordersView.render(),
         afterRender: () => StockFlow.ui.ordersView.afterRender(),
       },
+      archive: {
+        title: "Archive",
+        render: () => StockFlow.ui.archiveView.render(),
+        afterRender: () => StockFlow.ui.archiveView.afterRender(),
+      },
       activity: {
         title: "Activity Log",
         render: () => StockFlow.ui.activityView.render(),
@@ -58,7 +63,12 @@ window.StockFlow = window.StockFlow || {};
       StockFlow.storage.save(state);
       console.info("[StockFlow] Initialized with demo seed data.");
     } else {
-      console.info("[StockFlow] Loaded existing state from localStorage.");
+      const purge = StockFlow.productService.purgeExpiredArchived();
+      if (purge && purge.purged > 0) {
+        console.info(`[StockFlow] Purged ${purge.purged} expired archived product(s).`);
+      } else {
+        console.info("[StockFlow] Loaded existing state from localStorage.");
+      }
     }
 
     return state;

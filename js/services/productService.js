@@ -336,14 +336,140 @@ StockFlow.productService = (() => {
     return { ok: true, product };
   };
 
+  const getArchived = () => getAll().filter((p) => isArchived(p));
+
+  const daysSince = (iso, nowMs) => {
+    const t = new Date(iso).getTime();
+    if (Number.isNaN(t)) return Number.POSITIVE_INFINITY;
+    return Math.floor((nowMs - t) / (24 * 60 * 60 * 1000));
+  };
+
+  const daysUntilPurge = (product, nowMs = Date.now()) => {
+    const days = daysSince(product && product.archivedAt, nowMs);
+    if (!Number.isFinite(days)) return 0;
+    return Math.max(0, C.ARCHIVE_RETENTION_DAYS - days);
+  };
+
+  const queryArchived = (opts = {}) => {
+    let list = getArchived();
+    list = search(list, opts.query);
+    list = filterByCategory(list, opts.category);
+    const sort = opts.sort || "archived_desc";
+    list = list.slice().sort((a, b) => {
+      switch (sort) {
+        case "archived_asc":
+          return new Date(a.archivedAt || 0) - new Date(b.archivedAt || 0);
+        case "name_asc":
+          return a.name.localeCompare(b.name);
+        case "name_desc":
+          return b.name.localeCompare(a.name);
+        case "archived_desc":
+        default:
+          return new Date(b.archivedAt || 0) - new Date(a.archivedAt || 0);
+      }
+    });
+    return list;
+  };
+
+  const restore = (id) => {
+    const state = getState();
+    if (!state) return { ok: false, error: "Application state is not available." };
+
+    const product = findById(state.products, id);
+    if (!product || !isArchived(product)) {
+      return { ok: false, error: "Archived product not found." };
+    }
+
+    const sku = V.normalizeSku(product.sku);
+    const conflict = state.products.some(
+      (p) => !isArchived(p) && p.id !== product.id && V.normalizeSku(p.sku) === sku
+    );
+    if (conflict) {
+      return {
+        ok: false,
+        error:
+          "Cannot restore this product because another active product now uses the same SKU. Change the other product's SKU first.",
+      };
+    }
+
+    product.isArchived = false;
+    product.archivedAt = null;
+    product.updatedAt = new Date().toISOString();
+
+    activity.record({
+      type: C.ACTIVITY_TYPES.PRODUCT_RESTORED,
+      entityType: C.ENTITY_TYPES.PRODUCT,
+      entityId: product.id,
+      description: `Product "${product.name}" (${product.sku}) was restored from archive.`,
+    });
+
+    store.save(state);
+    return { ok: true, product };
+  };
+
+  const removePermanently = (id) => {
+    const state = getState();
+    if (!state) return { ok: false, error: "Application state is not available." };
+
+    const product = findById(state.products, id);
+    if (!product || !isArchived(product)) {
+      return { ok: false, error: "Archived product not found." };
+    }
+
+    state.products = state.products.filter((p) => p.id !== id);
+
+    activity.record({
+      type: C.ACTIVITY_TYPES.PRODUCT_PURGED,
+      entityType: C.ENTITY_TYPES.PRODUCT,
+      entityId: product.id,
+      description: `Product "${product.name}" (${product.sku}) was permanently deleted from archive.`,
+    });
+
+    store.save(state);
+    return { ok: true, product };
+  };
+
+  const purgeExpiredArchived = (nowMs = Date.now()) => {
+    const state = getState();
+    if (!state || !Array.isArray(state.products)) return { ok: true, purged: 0 };
+
+    const expired = state.products.filter((p) => {
+      if (!isArchived(p)) return false;
+      const t = new Date(p.archivedAt).getTime();
+      if (Number.isNaN(t)) return true;
+      return nowMs - t >= C.ARCHIVE_RETENTION_DAYS * 24 * 60 * 60 * 1000;
+    });
+
+    if (expired.length === 0) return { ok: true, purged: 0 };
+
+    const expiredIds = new Set(expired.map((p) => p.id));
+    state.products = state.products.filter((p) => !expiredIds.has(p.id));
+
+    expired.forEach((product) => {
+      activity.record({
+        type: C.ACTIVITY_TYPES.PRODUCT_PURGED,
+        entityType: C.ENTITY_TYPES.PRODUCT,
+        entityId: product.id,
+        description: `Archived product "${product.name}" (${product.sku}) was permanently deleted after ${C.ARCHIVE_RETENTION_DAYS} days.`,
+      });
+    });
+
+    // activity.record saves state; save defensively if none recorded.
+    store.save(state);
+    return { ok: true, purged: expired.length, products: expired };
+  };
+
   const countActive = () => getActive().length;
+  const countArchived = () => getArchived().length;
 
   return {
     getAll,
     getActive,
+    getArchived,
     getById,
     getCategories,
     query,
+    queryArchived,
     search,
     filterByCategory,
     filterByStockStatus,
@@ -351,7 +477,12 @@ StockFlow.productService = (() => {
     create,
     update,
     archive,
+    restore,
+    removePermanently,
+    purgeExpiredArchived,
+    daysUntilPurge,
     countActive,
+    countArchived,
     isArchived,
     validate,
   };

@@ -20,6 +20,8 @@ StockFlow.ui.activityView = (() => {
     PRODUCT_CREATED: { icon: "fa-circle-plus", label: "Product created", modifier: "activity-icon--success" },
     PRODUCT_UPDATED: { icon: "fa-pen", label: "Product updated", modifier: "" },
     PRODUCT_DELETED: { icon: "fa-trash", label: "Product deleted", modifier: "activity-icon--danger" },
+    PRODUCT_RESTORED: { icon: "fa-trash-arrow-up", label: "Product restored", modifier: "activity-icon--success" },
+    PRODUCT_PURGED: { icon: "fa-trash-can", label: "Product permanently deleted", modifier: "activity-icon--danger" },
     STOCK_INCREASED: { icon: "fa-arrow-up", label: "Stock increased", modifier: "activity-icon--success" },
     STOCK_DECREASED: { icon: "fa-arrow-down", label: "Stock decreased", modifier: "activity-icon--warning" },
     THRESHOLD_CHANGED: { icon: "fa-sliders", label: "Threshold changed", modifier: "" },
