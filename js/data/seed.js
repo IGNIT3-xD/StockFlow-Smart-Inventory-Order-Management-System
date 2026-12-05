@@ -3,7 +3,7 @@
    Runs only when no valid state exists in LocalStorage.
    Built programmatically so stock, movements, and orders stay internally
    consistent (orders are "simulated" through the real rules).
-   Activities are NOT seeded — the activity log starts empty.
+   Seeds 5 products and matching "product created" activity logs.
    ========================================================================== */
 
 window.StockFlow = window.StockFlow || {};
@@ -17,69 +17,48 @@ StockFlow.seed = (() => {
 
   const PRODUCT_DEFS = [
     { name: "Classic Cotton T-Shirt", sku: "TSH-001", category: "Clothing", price: 24.99, stock: 40, threshold: 10 },
-    { name: "Slim Fit Denim Jeans", sku: "JNS-002", category: "Clothing", price: 59.99, stock: 25, threshold: 8 },
-    { name: "Running Sneakers", sku: "SNK-003", category: "Clothing", price: 89.99, stock: 14, threshold: 10 },
-    { name: "Wireless Bluetooth Mouse", sku: "MUS-004", category: "Electronics", price: 19.99, stock: 20, threshold: 12 },
-    { name: "USB-C Charging Cable", sku: "CAB-005", category: "Electronics", price: 12.99, stock: 0, threshold: 15 },
-    { name: "Noise Cancelling Headphones", sku: "HDP-006", category: "Electronics", price: 129.99, stock: 20, threshold: 6 },
-    { name: "Ceramic Coffee Mug Set", sku: "MUG-007", category: "Home", price: 34.5, stock: 30, threshold: 8 },
-    { name: "LED Desk Lamp", sku: "LMP-008", category: "Home", price: 45, stock: 15, threshold: 10 },
-    { name: "Leather Wallet", sku: "WAL-009", category: "Accessories", price: 39.99, stock: 10, threshold: 10 },
+    { name: "Running Sneakers", sku: "SNK-003", category: "Clothing", price: 89.99, stock: 12, threshold: 10 },
+    { name: "Wireless Bluetooth Mouse", sku: "MUS-004", category: "Electronics", price: 19.99, stock: 25, threshold: 8 },
+    { name: "Noise Cancelling Headphones", sku: "HDP-006", category: "Electronics", price: 129.99, stock: 3, threshold: 2 },
+    { name: "Ceramic Coffee Mug Set", sku: "MUG-007", category: "Home", price: 34.5, stock: 18, threshold: 6 },
   ];
 
-  const RESTOCK_DEFS = [
-    { sku: "WAL-009", quantity: 25, hoursAgo: 160, reason: "New stock received" },
-    { sku: "MUS-004", quantity: 30, hoursAgo: 150, reason: "New stock received" },
-  ];
+  const RESTOCK_DEFS = [];
 
   const ORDER_DEFS = [
     {
       num: "SF-1001",
-      customer: { name: "Liam O'Connor", email: "liam@example.com", phone: "+1 555 0106" },
-      lines: [["HDP-006", 2], ["MUS-004", 4]],
+      customer: { name: "Alex Morgan", email: "alex@example.com", phone: "+1 555 0101" },
+      lines: [["HDP-006", 2], ["MUS-004", 3]],
       createdH: 120,
       path: [["Processing", 119], ["Completed", 118]],
     },
     {
       num: "SF-1002",
-      customer: { name: "Marcus Webb", email: "marcus@example.com", phone: "+1 555 0104" },
-      lines: [["JNS-002", 5], ["LMP-008", 6]],
+      customer: { name: "Jamie Chen", email: "jamie@example.com", phone: "+1 555 0102" },
+      lines: [["TSH-001", 4], ["MUG-007", 2]],
       createdH: 96,
       path: [["Processing", 95], ["Completed", 94]],
     },
     {
       num: "SF-1003",
-      customer: { name: "Sofia Reyes", email: "sofia@example.com", phone: "+1 555 0105" },
-      lines: [["MUG-007", 3], ["TSH-001", 1]],
-      createdH: 75,
+      customer: { name: "Priya Patel", email: "priya@example.com", phone: "+1 555 0103" },
+      lines: [["SNK-003", 2], ["TSH-001", 1]],
+      createdH: 72,
       cancelH: 68,
     },
     {
       num: "SF-1004",
-      customer: { name: "Alex Morgan", email: "alex@example.com", phone: "+1 555 0101" },
-      lines: [["TSH-001", 2], ["MUS-004", 1]],
-      createdH: 72,
-      path: [["Processing", 71], ["Completed", 70]],
-    },
-    {
-      num: "SF-1005",
-      customer: { name: "Jamie Chen", email: "jamie@example.com", phone: "+1 555 0102" },
-      lines: [["SNK-003", 4], ["MUG-007", 2]],
+      customer: { name: "Marcus Webb", email: "marcus@example.com", phone: "+1 555 0104" },
+      lines: [["SNK-003", 3], ["MUG-007", 1]],
       createdH: 48,
       path: [["Processing", 47]],
     },
     {
-      num: "SF-1006",
-      customer: { name: "Priya Patel", email: "priya@example.com", phone: "+1 555 0103" },
-      lines: [["HDP-006", 1], ["WAL-009", 2]],
+      num: "SF-1005",
+      customer: { name: "Sofia Reyes", email: "sofia@example.com", phone: "+1 555 0105" },
+      lines: [["MUS-004", 2], ["HDP-006", 1]],
       createdH: 24,
-      path: [],
-    },
-    {
-      num: "SF-1007",
-      customer: { name: "Emma Liu", email: "emma@example.com", phone: "+1 555 0107" },
-      lines: [["SNK-003", 1], ["WAL-009", 2]],
-      createdH: 6,
       path: [],
     },
   ];
@@ -95,6 +74,17 @@ StockFlow.seed = (() => {
     const productBySku = {};
     const productById = {};
 
+    const logActivity = (type, description, entityType, entityId, createdAt) => {
+      activities.push({
+        id: generateId("activity"),
+        type,
+        description,
+        entityType,
+        entityId,
+        createdAt,
+      });
+    };
+
     /* ---------------- products ---------------- */
 
     PRODUCT_DEFS.forEach((def, index) => {
@@ -107,12 +97,22 @@ StockFlow.seed = (() => {
         price: def.price,
         stock: def.stock,
         lowStockThreshold: def.threshold,
+        isArchived: false,
+        archivedAt: null,
         createdAt,
         updatedAt: createdAt,
       };
       products.push(product);
       productBySku[product.sku] = product;
       productById[product.id] = product;
+
+      logActivity(
+        C.ACTIVITY_TYPES.PRODUCT_CREATED,
+        `Product "${product.name}" (${product.sku}) was created.`,
+        C.ENTITY_TYPES.PRODUCT,
+        product.id,
+        createdAt
+      );
     });
 
     /* ---------------- order simulation helpers ---------------- */
@@ -280,7 +280,6 @@ StockFlow.seed = (() => {
 
     ORDER_DEFS.forEach((def) => {
       const orderRef = { current: null };
-      def._ref = orderRef;
 
       events.push({
         hoursAgo: def.createdH,
@@ -317,6 +316,7 @@ StockFlow.seed = (() => {
 
     stockMovements.sort(newestFirst);
     orders.sort(newestFirst);
+    activities.sort(newestFirst);
 
     return {
       schemaVersion: C.SCHEMA_VERSION,

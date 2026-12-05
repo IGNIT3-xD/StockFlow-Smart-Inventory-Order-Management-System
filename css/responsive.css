@@ -104,3 +104,25 @@ Tablet & mobile: off-canvas sidebar, stacked grids, compact type */
     font-size: 0.95rem;
   }
 }
+
+/* Products / modal responsive */
+@media (max-width: 720px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .form-group--full { grid-column: auto; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .modal { padding: 12px; }
+  .modal-header, .modal-body, .modal-footer { padding-left: 16px; padding-right: 16px; }
+  .modal-footer { flex-direction: column-reverse; align-items: stretch; }
+  .modal-footer .btn { width: 100%; }
+  .products-toolbar .search-wrap { flex-basis: 100%; }
+  .products-toolbar .activity-select { flex: 1 1 140px; }
+  .products-table .actions-col,
+  .products-table .actions-cell { width: auto; }
+}
+
+@media (max-width: 480px) {
+  .row-actions { gap: 2px; }
+  .btn-icon { width: 30px; height: 30px; }
+  .toast-region { left: 12px; right: 12px; top: 12px; }
+  .toast { min-width: 0; max-width: none; width: 100%; }
+}

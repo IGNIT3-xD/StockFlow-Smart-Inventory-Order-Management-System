@@ -12,6 +12,7 @@ StockFlow.navigation = (() => {
   let config = null;
   let rootEl = null;
   let titleEl = null;
+  let actionsEl = null;
   let menuBtn = null;
   let backdropEl = null;
   let currentRoute = null;
@@ -46,6 +47,10 @@ StockFlow.navigation = (() => {
     const entry = config.routes[route];
 
     currentRoute = route;
+
+    if (actionsEl) {
+      actionsEl.innerHTML = "";
+    }
 
     if (rootEl) {
       rootEl.innerHTML = entry.render();
@@ -99,6 +104,7 @@ StockFlow.navigation = (() => {
 
     rootEl = document.getElementById("view-root");
     titleEl = document.getElementById("topbar-title");
+    actionsEl = document.getElementById("topbar-actions-slot");
     menuBtn = document.getElementById("menu-btn");
     backdropEl = document.getElementById("sidebar-backdrop");
 
