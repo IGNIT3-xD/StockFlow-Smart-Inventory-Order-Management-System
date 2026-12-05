@@ -8,12 +8,7 @@ window.StockFlow = window.StockFlow || {};
 (() => {
   "use strict";
 
-  const PLACEHOLDERS = {
-    orders: {
-      icon: "fa-cart-shopping",
-      description: "Create customer orders and manage their lifecycle.",
-    },
-  };
+  const PLACEHOLDERS = {};
 
   const buildRoutes = () => {
     const routes = {
@@ -30,6 +25,11 @@ window.StockFlow = window.StockFlow || {};
         title: "Inventory",
         render: () => StockFlow.ui.inventoryView.render(),
         afterRender: () => StockFlow.ui.inventoryView.afterRender(),
+      },
+      orders: {
+        title: "Orders",
+        render: () => StockFlow.ui.ordersView.render(),
+        afterRender: () => StockFlow.ui.ordersView.afterRender(),
       },
       activity: {
         title: "Activity Log",
