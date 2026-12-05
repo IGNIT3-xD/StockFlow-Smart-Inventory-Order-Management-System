@@ -104,7 +104,7 @@ StockFlow.ui.archiveView = (() => {
       </td>
       <td>${D.escapeHtml(product.category || "—")}</td>
       <td class="num">${D.escapeHtml(F.formatCurrency(product.price, getCurrency()))}</td>
-      <td>${D.escapeHtml(F.formatDateTime(product.archivedAt))}</td>
+      <td class="date-cell">${D.escapeHtml(F.formatDateTime(product.archivedAt))}</td>
       <td><span class="badge ${days.className}">${D.escapeHtml(days.text)}</span></td>
       <td class="actions-cell">
         <div class="row-actions">

@@ -286,7 +286,7 @@ StockFlow.ui.inventoryView = (() => {
     const ref = m.referenceType === C.REFERENCE_TYPES.ORDER && m.reason ? m.reason : (m.referenceType || "manual");
     return `
       <tr>
-        <td>
+        <td class="date-cell">
           <div class="movement-time">
             <span class="movement-time-main">${D.escapeHtml(rel)}</span>
             <span class="movement-time-sub">${D.escapeHtml(when)}</span>

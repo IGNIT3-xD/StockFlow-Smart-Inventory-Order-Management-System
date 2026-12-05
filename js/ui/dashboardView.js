@@ -195,7 +195,7 @@ StockFlow.ui.dashboardView = (() => {
                     <span class="product-sku">${D.escapeHtml(order.customer?.email || order.customer?.phone || "No contact")}</span>
                   </div>
                 </td>
-                <td>${D.escapeHtml(formatDate(order.createdAt))}</td>
+                <td class="date-cell">${D.escapeHtml(formatDate(order.createdAt))}</td>
                 <td>${statusBadge(order.status)}</td>
                 <td class="num"><strong>${D.escapeHtml(F.formatCurrency(order.total || 0, currency))}</strong></td>
               </tr>`).join("")}
