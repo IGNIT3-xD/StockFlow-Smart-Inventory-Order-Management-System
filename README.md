@@ -34,7 +34,7 @@ StockFlow requires no installation or backend server.
 
 1.  **Clone the repository:**
     ```bash
-    git clone https://github.com/your-username/stockflow.git
+    git clone https://github.com/IGNIT3-xD/StockFlow-Smart-Inventory-Order-Management-System.git
     ```
 2.  **Open the project:**
     Navigate to the project folder and simply open `index.html` in any modern web browser.
