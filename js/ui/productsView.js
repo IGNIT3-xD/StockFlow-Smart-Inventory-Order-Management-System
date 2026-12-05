@@ -585,11 +585,16 @@ StockFlow.ui.productsView = (() => {
     const slot = D.qs("#topbar-actions-slot");
     if (!slot) return;
     slot.innerHTML = `
+      <button type="button" class="btn btn-outline btn-sm" id="btn-export-products">
+        <i class="fa-solid fa-file-csv" aria-hidden="true"></i>
+        <span class="btn-label">Export CSV</span>
+      </button>
       <button type="button" class="btn btn-primary btn-sm" id="btn-add-product">
         <i class="fa-solid fa-plus" aria-hidden="true"></i>
         <span class="btn-label">Add product</span>
       </button>`;
     D.qs("#btn-add-product", slot)?.addEventListener("click", openCreateModal);
+    D.qs("#btn-export-products", slot)?.addEventListener("click", () => StockFlow.exportService.exportProducts());
   };
 
   const afterRender = () => {

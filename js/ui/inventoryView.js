@@ -747,7 +747,19 @@ StockFlow.ui.inventoryView = (() => {
     if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  const bindTopbarAction = () => {
+    const slot = D.qs("#topbar-actions-slot");
+    if (!slot) return;
+    slot.innerHTML = `
+      <button type="button" class="btn btn-outline btn-sm" id="btn-export-inventory">
+        <i class="fa-solid fa-file-csv" aria-hidden="true"></i>
+        <span class="btn-label">Export CSV</span>
+      </button>`;
+    D.qs("#btn-export-inventory", slot)?.addEventListener("click", () => StockFlow.exportService.exportInventory());
+  };
+
   const afterRender = () => {
+    bindTopbarAction();
     const searchEl = D.qs("#inventory-search");
     const statusEl = D.qs("#inventory-status");
     const sortEl = D.qs("#inventory-sort");

@@ -770,11 +770,29 @@ StockFlow.ui.ordersView = (() => {
     const slot = D.qs("#topbar-actions-slot");
     if (!slot) return;
     slot.innerHTML = `
+      <button type="button" class="btn btn-outline btn-sm" id="btn-export-orders">
+        <i class="fa-solid fa-file-csv" aria-hidden="true"></i>
+        <span class="btn-label">Export CSV</span>
+      </button>
       <button type="button" class="btn btn-primary btn-sm" id="btn-new-order">
         <i class="fa-solid fa-plus" aria-hidden="true"></i>
         <span class="btn-label">New order</span>
       </button>`;
     D.qs("#btn-new-order", slot)?.addEventListener("click", openCreateModal);
+    D.qs("#btn-export-orders", slot)?.addEventListener("click", () => {
+      const orders = StockFlow.orderService.getAll();
+      const headers = ["Order #", "Customer", "Email", "Status", "Total", "Created"];
+      const rows = orders.map((o) => [
+        o.orderNumber, o.customer?.name, o.customer?.email, o.status, o.total, o.createdAt
+      ]);
+      const csv = [headers.join(","), ...rows.map(row => row.map(val => (val || "").toString().replace(/,/g, "")).join(","))].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.setAttribute("href", url);
+      link.setAttribute("download", "orders_export.csv");
+      link.click();
+    });
   };
 
   const afterRender = () => {
