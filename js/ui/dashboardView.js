@@ -82,6 +82,32 @@ StockFlow.ui.dashboardView = (() => {
       .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
       .slice(0, 5);
 
+    // Calculate revenue for last 7 days
+    const last7Days = Array.from({ length: 7 }, (_, i) => {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      d.setHours(0, 0, 0, 0);
+      return d;
+    }).reverse();
+
+    const revenueByDay = last7Days.map((day) => {
+      const dayEnd = new Date(day);
+      dayEnd.setDate(dayEnd.getDate() + 1);
+      
+      const dayRevenue = orders
+        .filter((o) => o.status === C.ORDER_STATUSES.COMPLETED)
+        .filter((o) => {
+          const d = new Date(o.createdAt);
+          return d >= day && d < dayEnd;
+        })
+        .reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+      
+      return {
+        date: day.toLocaleDateString(undefined, { weekday: "short" }),
+        revenue: dayRevenue,
+      };
+    });
+
     const salesMap = new Map();
     orders.forEach((order) => {
       if (order.status === C.ORDER_STATUSES.CANCELLED) return;
@@ -140,6 +166,7 @@ StockFlow.ui.dashboardView = (() => {
       recentOrders,
       topProducts,
       lowStockItems,
+      revenueByDay,
     };
   };
 
@@ -361,6 +388,18 @@ StockFlow.ui.dashboardView = (() => {
           <div class="panel panel--full dashboard-anim">
             <div class="panel-header">
               <div>
+                <h3 class="panel-title">Revenue Overview</h3>
+                <p class="panel-subtitle">Last 7 days revenue (completed orders)</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <canvas id="revenue-chart" style="max-height: 300px;"></canvas>
+            </div>
+          </div>
+
+          <div class="panel panel--full dashboard-anim">
+            <div class="panel-header">
+              <div>
                 <h3 class="panel-title">Low-Stock Alerts</h3>
                 <p class="panel-subtitle">Products needing a restock</p>
               </div>
@@ -372,6 +411,66 @@ StockFlow.ui.dashboardView = (() => {
           </div>
         </section>
       </div>`;
+  };
+
+  let revenueChartInstance = null;
+
+  const renderRevenueChart = (data, currency) => {
+    const canvas = document.getElementById("revenue-chart");
+    if (!canvas || typeof Chart === "undefined") return;
+
+    if (revenueChartInstance) {
+      revenueChartInstance.destroy();
+      revenueChartInstance = null;
+    }
+
+    const styles = getComputedStyle(document.documentElement);
+    const primaryColor = styles.getPropertyValue("--primary").trim() || "#f97316";
+    const textColor = styles.getPropertyValue("--text-secondary").trim() || "#78716c";
+    const gridColor = styles.getPropertyValue("--border-color").trim() || "#e7e5e4";
+
+    const ctx = canvas.getContext("2d");
+    revenueChartInstance = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: data.map((d) => d.date),
+        datasets: [
+          {
+            label: "Revenue",
+            data: data.map((d) => d.revenue),
+            backgroundColor: primaryColor,
+            borderRadius: 6,
+            maxBarThickness: 42,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (context) => `Revenue: ${F.formatCurrency(context.parsed.y, currency)}`,
+            },
+          },
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: textColor },
+          },
+          y: {
+            beginAtZero: true,
+            grid: { color: gridColor },
+            ticks: {
+              color: textColor,
+              callback: (value) => F.formatCurrency(value, currency),
+            },
+          },
+        },
+      },
+    });
   };
 
   const animateCountups = () => {
@@ -417,6 +516,9 @@ StockFlow.ui.dashboardView = (() => {
 
   const afterRender = () => {
     animateCountups();
+    const state = getState();
+    const data = computeDashboard(state);
+    renderRevenueChart(data.revenueByDay, data.currency);
   };
 
   return { render, afterRender };
