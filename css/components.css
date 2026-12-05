@@ -806,3 +806,125 @@
    color: var(--text-secondary);
    white-space: nowrap;
  }
+/* -------------------------------------------------------------------------- */
+/* Inventory                                                                  */
+/* -------------------------------------------------------------------------- */
+.inventory-toolbar {
+  align-items: flex-start;
+}
+
+.inventory-filters {
+  border-top: 1px solid var(--border-color);
+}
+
+.movement-time {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.movement-time-main {
+  font-size: 13px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.movement-time-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.movement-qty {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.movement-qty--in {
+  color: var(--success);
+}
+
+.movement-qty--out {
+  color: var(--danger);
+}
+
+.movement-reason {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.movement-ref {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.history-scope {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+}
+
+.history-scope-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.adjust-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+}
+
+.adjust-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.adjust-preview {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.adjust-preview-note {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.adjust-preview-note.is-error {
+  color: var(--danger);
+}
+
+.adjust-preview-note.is-ok {
+  color: var(--success);
+}
+
+.form-textarea {
+  min-height: 84px;
+  resize: vertical;
+  line-height: 1.5;
+}
