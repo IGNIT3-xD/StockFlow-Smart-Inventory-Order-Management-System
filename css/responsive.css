@@ -110,6 +110,8 @@ Tablet & mobile: off-canvas sidebar, stacked grids, compact type */
   .form-grid { grid-template-columns: 1fr; }
   .form-group--full { grid-column: auto; }
   .detail-grid { grid-template-columns: 1fr; }
+  .archive-detail-hero { flex-direction: column; }
+  .archive-detail-badges { justify-content: flex-start; margin-left: 0; }
   .modal { padding: 12px; }
   .modal-header, .modal-body, .modal-footer { padding-left: 16px; padding-right: 16px; }
   .modal-footer { flex-direction: column-reverse; align-items: stretch; }

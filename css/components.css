@@ -506,6 +506,64 @@
  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; }
  .mono--muted { color: var(--text-secondary); font-size: 0.78rem; }
 
+ /* Archive detail modal */
+ .archive-detail-hero {
+   display: flex;
+   align-items: flex-start;
+   gap: 14px;
+   padding: 16px;
+   margin-bottom: 18px;
+   border: 1px solid var(--border-color);
+   border-radius: var(--radius-sm);
+   background: linear-gradient(180deg, var(--bg-main) 0%, var(--bg-card) 100%);
+ }
+ .archive-detail-icon {
+   width: 44px;
+   height: 44px;
+   border-radius: 12px;
+   display: grid;
+   place-items: center;
+   background: var(--danger-bg);
+   color: var(--danger);
+   flex-shrink: 0;
+   font-size: 1rem;
+ }
+ .archive-detail-hero-main { min-width: 0; flex: 1; }
+ .archive-detail-name {
+   font-size: 1rem;
+   font-weight: 700;
+   color: var(--text-primary);
+   line-height: 1.35;
+   word-break: break-word;
+ }
+ .archive-detail-sku { margin-top: 4px; color: var(--text-secondary); font-size: 0.8rem; }
+ .archive-detail-badges {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 8px;
+   justify-content: flex-end;
+   margin-left: auto;
+ }
+ .archive-detail-grid .detail-row {
+   padding: 12px 14px;
+   border: 1px solid var(--border-color);
+   border-radius: 10px;
+   background: var(--bg-main);
+ }
+ .archive-detail-note {
+   margin-top: 16px;
+   display: flex;
+   align-items: flex-start;
+   gap: 10px;
+   padding: 12px 14px;
+   border-radius: 10px;
+   background: var(--primary-light);
+   color: var(--text-secondary);
+   font-size: 0.8rem;
+   line-height: 1.55;
+ }
+ .archive-detail-note i { color: var(--primary); margin-top: 2px; }
+
  /* Confirm / delete */
  .confirm-block { display: flex; gap: 14px; align-items: flex-start; }
  .confirm-icon {
@@ -517,6 +575,7 @@
    color: var(--danger);
    font-size: 1rem;
  }
+ .confirm-icon--success { background: var(--success-bg); color: var(--success); }
  .confirm-text { font-size: 0.9rem; color: var(--text-primary); line-height: 1.55; }
  .confirm-note { margin-top: 8px; font-size: 0.78rem; color: var(--text-secondary); line-height: 1.55; }
 
@@ -1060,4 +1119,94 @@
 .btn-icon--success:hover {
   background: rgba(34, 197, 94, 0.1);
   color: var(--success);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Dashboard                                                                  */
+/* -------------------------------------------------------------------------- */
+.dashboard-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.dashboard-link:hover .product-name {
+  color: var(--primary);
+}
+
+.dashboard-product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.dashboard-rank {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-light);
+  flex: 0 0 auto;
+}
+
+.dashboard-table td,
+.dashboard-table th {
+  vertical-align: middle;
+}
+
+.text-danger {
+  color: var(--danger);
+}
+
+.text-warning {
+  color: var(--warning);
+}
+
+.dashboard-anim {
+  animation: sf-rise-in 0.45s ease both;
+}
+
+.dashboard-page .stat-card.dashboard-anim:nth-child(1) { animation-delay: 0.02s; }
+.dashboard-page .stat-card.dashboard-anim:nth-child(2) { animation-delay: 0.08s; }
+.dashboard-page .stat-card.dashboard-anim:nth-child(3) { animation-delay: 0.14s; }
+.dashboard-page .stat-card.dashboard-anim:nth-child(4) { animation-delay: 0.20s; }
+.dashboard-page .panel-grid > .dashboard-anim:nth-child(1) { animation-delay: 0.12s; }
+.dashboard-page .panel-grid > .dashboard-anim:nth-child(2) { animation-delay: 0.18s; }
+.dashboard-page .panel-grid > .dashboard-anim:nth-child(3) { animation-delay: 0.24s; }
+
+@keyframes sf-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stat-card {
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-anim {
+    animation: none !important;
+  }
+
+  .stat-card,
+  .stat-card:hover {
+    transition: none !important;
+    transform: none !important;
+  }
 }
